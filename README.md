@@ -59,4 +59,4 @@ Standardmäßig nutzt die Vorlage frei verfügbare Schriften (`Caladea` für den
 ## Über das Projekt
 
 Geschrieben, gesetzt und illustriert von **A. M. Dornentreter**.  
-Mehr zu meinen Büchern, Weltkarten und Schreibprozessen findest du auf [dornentreter.de](https://dornentreter.de) oder auf TikTok unter [@dornentreter](https://www.tiktok.com/@dornentreter).
+Mehr zu meinen Büchern, Weltkarten und Schreibprozessen findest du auf [dornentreter.de](https://dornentreter.de) oder auf TikTok unter [@dornentreter](https://www.tiktok.com/@dornenwerkstatt).
