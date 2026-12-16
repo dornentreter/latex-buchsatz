@@ -1,0 +1,161 @@
+\documentclass[
+  fontsize=10pt,
+  twoside,
+  openright,
+  chapterprefix=false, % Kein "Kapitel X" über der Überschrift
+  parskip=false        % Einzug statt Leerzeile
+]{scrbook}
+
+% --- Sprache und Typografie (NUR mit LuaLaTeX kompilieren!) ---
+\usepackage{fontspec}
+\usepackage[ngerman]{babel}
+\usepackage[expansion=true, stretch=25, shrink=25]{microtype}
+\usepackage[autostyle=true, german=quotes]{csquotes}
+\MakeOuterQuote{"}
+\usepackage{setspace}
+\setstretch{1.18} % Luftiger Zeilenabstand (empfohlen: 1.15 bis 1.25)
+
+% Keine Nummerierung vor Kapiteln
+\setcounter{secnumdepth}{-1}
+\usepackage{gridset}
+
+% --- Schriftarten ---
+% Standardmäßig werden freie Schriften genutzt, die in jeder TeX-Installation vorhanden sind.
+% 1. Fließtext (alternativ z. B. "Cambria" unter Windows oder "EB Garamond"):
+\setmainfont{Caladea}
+
+% 2. Titel & Kapitelüberschriften (alternativ z. B. "BenguiatStd-Medium" oder eigene .otf-Dateien):
+\newfontfamily\fantasyfont{Cinzel}
+
+% Beispiel für eigene lokale Schriftdateien im Unterordner ./fonts/:
+% \newfontfamily\fantasyfont{DeineSchrift-Regular.otf}[
+%     Path = ./fonts/,
+%     BoldFont = DeineSchrift-Bold.otf
+% ]
+
+\addtokomafont{disposition}{\fantasyfont}
+\addtokomafont{title}{\fantasyfont}
+\setkomafont{subtitle}{\normalfont\large}
+\setkomafont{chapter}{\fantasyfont\huge\bfseries}
+
+% Abstand über und unter der Kapitelüberschrift
+\RedeclareSectionCommand[
+  beforeskip=9\baselineskip, % ca. 4 cm tiefer auf der Seite
+  afterskip=3\baselineskip   % ca. 1,5 cm Abstand zum ersten Absatz
+]{chapter}
+
+% --- Seitenränder & Buchformat (13 x 21 cm) ---
+\usepackage[
+  paperwidth=13cm,
+  paperheight=21cm,
+  inner=1.7cm,  % Etwas mehr Rand innen für die Bindung
+  outer=1.5cm,
+  top=1.7cm,
+  bottom=1.7cm
+]{geometry}
+
+% --- Kopf- und Fußzeilen ---
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\cfoot*{\pagemark} % Seitenzahl unten mittig, oben komplett leer
+
+% --- Nützliche Pakete & Feinschliff ---
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{lettrine}
+\setlength{\DefaultFindent}{0.2em}
+\setlength{\DefaultNindent}{0em}
+\newcommand{\kap}[1]{{\fontsize{19}{24}\selectfont #1}}
+\setkomafont{dedication}{\normalfont\small\itshape}
+
+\raggedbottom
+\setlength{\parskip}{0pt}
+
+% --- Optional: Hilfslinien zur Prüfung der Registerhaltigkeit ---
+% Zum Testen einfach die Kommentarzeichen (%) vor \AddToShipoutPictureBG entfernen:
+\usepackage{eso-pic}
+\usepackage{tikz}
+% \AddToShipoutPictureBG{%
+%   \begin{tikzpicture}[remember picture, overlay]
+%     \foreach \y in {0, 1, ..., 45} {
+%       \draw[red!35, very thin] 
+%       ([yshift=-\y\baselineskip]current page.north west) -- 
+%       ([yshift=-\y\baselineskip]current page.north east);
+%     }
+%   \end{tikzpicture}%
+% }
+
+% --- Szenentrenner ---
+% Nutzt "trenner.pdf", falls vorhanden – sonst automatisch drei zentrierte Sternchen:
+\makeatletter
+\newcommand{\szene}{%
+  \par\nopagebreak[3]%
+  \vspace{1\baselineskip}%
+  \noindent\makebox[\linewidth]{%
+    \IfFileExists{trenner.pdf}{\includegraphics[height=1.0em]{trenner.pdf}}{*\quad*\quad*}%
+  }%
+  \par\nopagebreak%
+  \vspace{1\baselineskip}%
+  \everypar{\setbox\z@\lastbox\everypar{}}%
+}
+\makeatother
+
+% --- Umbruch-Kontrolle ---
+\brokenpenalty=8000
+\clubpenalty=150    % Verhindert Schusterjungen
+\widowpenalty=10000 % Verhindert Hurenkinder
+
+% =====================================================================
+% DOKUMENTBEGINN
+% =====================================================================
+\begin{document}
+
+  % --- 1. SCHMUTZTITEL ---
+  \extratitle{
+    \vspace*{4cm}
+    \begin{center}
+      \fantasyfont\bfseries
+      {\fontsize{26}{30}\selectfont D{\fontsize{19}{30}\selectfont IE} S{\fontsize{19}{30}\selectfont ACHE MIT DER}\par}
+      \vspace{0.3cm}
+      {\fontsize{18}{22}\selectfont V{\fontsize{13.5}{22}\selectfont ERDAMMTEN}\par}
+      \vspace{0.3cm}
+      {\fontsize{32}{36}\selectfont P{\fontsize{24}{36}\selectfont ALUNDRA}\par}
+    \end{center}
+  }
+
+  % --- 2. HAUPTTITEL ---
+  \setkomafont{title}{\fantasyfont\bfseries\scshape}
+  \title{D{\LARGE IE} S{\LARGE ACHE MIT DER} V{\LARGE ERDAMMTEN} P{\LARGE ALUNDRA}}
+  \subtitle{D{\normalsize AS} R{\normalsize AUSCHEN DES} W{\normalsize ALDES}: S{\normalsize OLGARD}}
+  \author{A. M. Dornentreter}
+  \date{}
+
+  % --- 3. IMPRESSUM ---
+  \uppertitleback{
+    \small
+    \textbf{Die Sache mit der verdammten Palundra}\\
+    © 2026 A. M. Dornentreter
+  }
+
+  \lowertitleback{
+    \small
+    Alle Rechte vorbehalten. Das Werk, einschließlich seiner Teile, ist urheberrechtlich geschützt. Jede Verwertung ist ohne Zustimmung der Autorin unzulässig. Dies gilt insbesondere für die elektronische oder sonstige Vervielfältigung, Übersetzung, Verbreitung und öffentliche Zugänglichmachung.\\[1em]
+    1. Auflage 2026\\
+    Umschlaggestaltung: A. M. Dornentreter\\
+    Satz und Layout: LaTeX (KOMA-Script)\\
+    Druck und Distribution: [Name der Druckerei / Plattform, z.\,B. BoD, KDP]\\
+    ISBN: 978-3-XXX-XXXXX-X\\[1em]
+    Kontakt / V.\,i.\,S.\,d.\,P.:\\
+    A. M. Dornentreter, c/o [Impressums-Service], [Straße 1], [12345 Musterstadt]
+  }
+
+  % --- 4. WIDMUNG ---
+  \dedication{\textit{Für den Mann,\\ der nie ein Wort lesen wird,\\ das ich geschrieben habe.}}
+
+  \maketitle
+
+  % --- KAPITEL ---
+  \include{Kapitel1}
+
+\end{document}
