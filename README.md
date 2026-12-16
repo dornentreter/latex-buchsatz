@@ -17,3 +17,8 @@ Eine minimalistische, druckfertige LaTeX-Vorlage für Belletristik und Fantasy-R
 1. Repository herunterladen oder klonen:
    ```bash
    git clone [https://github.com/dornentreter/latex-buchsatz.git](https://github.com/dornentreter/latex-buchsatz.git)
+
+## Lizenz & Urheberrecht
+
+- **LaTeX-Vorlage (`main.tex`):** Steht unter der [MIT-Lizenz](LICENSE) und darf frei für eigene Buchprojekte genutzt, angepasst und weitergegeben werden.
+- **Beispielkapitel & Grafik (`kapitel1.tex`, `trenner.pdf`, `beispiel-ansicht.pdf`):** © 2026 A. M. Dornentreter. Alle Rechte vorbehalten. Der enthaltene Textauszug aus *Die Sache mit der verdammten Palundra* dient ausschließlich als Leseprobe und zur Demonstration des Satzbildes – eine Vervielfältigung, Verbreitung oder anderweitige Nutzung außerhalb dieses Templates ist nicht gestattet.
