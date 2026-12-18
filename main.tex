@@ -14,7 +14,7 @@
 \MakeOuterQuote{"}
 \usepackage{setspace}
 \setstretch{1.18} % Luftiger Zeilenabstand (empfohlen: 1.15 bis 1.25)
-
+\usepackage{qrcode}
 % Keine Nummerierung vor Kapiteln
 \setcounter{secnumdepth}{-1}
 \usepackage{gridset}
@@ -157,5 +157,38 @@
 
   % --- KAPITEL ---
   \include{Kapitel1}
+
+
+  % --- 5. DANKSAGUNG ---
+\cleardoublepage
+\thispagestyle{empty}
+\addchap*{Danksagung}
+
+\noindent Ich danke dem Wahren, der Mutter der Knochen und welche Götter mir noch für dieses Universum einfallen. Und Spotify.Und jedem, der diese Bücher liest. Und natürlich meinem Fast-Mann, der sich immer noch wehrt, irgendetwas von mir zu lesen, weil wir beide wissen, dass er es hassen wird. Trotzdem lässt er mich drei Stunden im Schreibflow verschwinden und lacht gequält, wenn ich ihm einen Witz erzähle, den Esmond gemacht hat. Und das ist Motivation genug für mich. % Dein Text hier
+
+\bigskip
+\begin{flushright}
+	\textit{A.\,M.\,Dornentreter}
+\end{flushright}
+
+% --- 6. ÜBER DEN AUTOR & WEBSITE / QR-CODE ---
+\cleardoublepage
+\thispagestyle{empty}
+\addchap*{Über den Autor}
+
+% Optional: falls du ein kleines Autorenfoto einbinden möchtest:
+% \begin{center}
+	%   \includegraphics[width=3.5cm]{autor.jpg}
+	% \end{center}
+% \vspace{1em}
+
+\noindent \noindent Wenn ich nicht gerade meinen Figuren dabei zusehe, wie sie in ihr Verderben stürzen oder Kartoffeln essen, und verzweifelt versuche, alles so schnell es geht mitzutippen, bin ich wahrscheinlich draußen. Entweder gehe ich mit meiner Seniorfellnase "Spazieren" oder jage mein Kind über eine Wiese. Aber in den Wäldern bin ich zuhause.
+
+\vspace{2\baselineskip}
+\begin{center}
+	\textbf{\fantasyfont Mehr von A.\,M.\,Dornentreter}\\[0.8em]
+	\qrcode[height=2.8cm]{https://dornentreter.de}\\[0.6em]
+	\small\url{https://dornentreter.de}
+\end{center}
 
 \end{document}
